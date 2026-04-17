@@ -1,0 +1,10 @@
+Cơ chế của HttpServletRequest:
+Đối tượng request chỉ có vòng đời trong một lần gửi yêu cầu từ trình duyệt lên server.
+Ngay khi server trả về phản hồi (response) cho trình duyệt, đối tượng request đó sẽ bị hủy bỏ.
+
+Hậu quả của redirect:
+Khi dùng return "redirect:/cart", server sẽ gửi một mã điều hướng (HTTP 302) về trình duyệt. Trình duyệt sau đó tự động tạo một Request hoàn toàn mới đến URL /cart.
+
+Dữ liệu vừa setAttribute vào request cũ đã mất
+
+Ở Api /checkout, khi gọi request.getAttribute("myCart"), nó đang tìm trong cái "túi" mới (Request mới), tất nhiên là túi đó trống rỗng.

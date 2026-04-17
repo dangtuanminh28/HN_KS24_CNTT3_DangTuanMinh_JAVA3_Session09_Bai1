@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+</head>
+<body>
+<h2 th:text="${message}"></h2>
+
+<ul th:if="${cartItems != null}">
+    <li th:each="id : ${cartItems}">
+        Mã sản phẩm: <span th:text="${id}"></span>
+    </li>
+</ul>
+
+</body>
+</html>
